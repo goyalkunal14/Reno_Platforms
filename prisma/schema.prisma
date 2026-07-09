@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  EXAM
+  EVENT
+  GENERAL
+}
+
+// Deliberately named so that a simple alphabetical DESC sort puts
+// URGENT above NORMAL ("U" > "N") without any extra mapping logic.
+enum Priority {
+  NORMAL
+  URGENT
+}
+
+model Notice {
+  id          Int      @id @default(autoincrement())
+  title       String
+  body        String   @db.Text
+  category    Category @default(GENERAL)
+  priority    Priority @default(NORMAL)
+  publishDate DateTime
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
